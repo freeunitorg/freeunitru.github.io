@@ -1,0 +1,19 @@
+# FreeUnit
+
+> FreeUnit — веб-сервер приложений с открытым исходным кодом. Это форк NGINX Unit, который поддерживает сообщество. Сервер раздаёт статические файлы и запускает приложения на PHP, Python, Node.js, Go, Java, Ruby, Perl и WebAssembly. Конфигурация задаётся через JSON API. Текущий релиз: 1.37.3.
+
+## Начните здесь
+
+- [Установите FreeUnit](https://freeunit.ru/install.md): Docker, пакеты дистрибутивов или сборка из исходников, с проверкой в конце
+
+## Документация
+
+- [Установка](https://docs.freeunit.org/installation/): все образы, пакеты и параметры сборки
+- [Конфигурация](https://docs.freeunit.org/configuration/): слушатели, маршруты и приложения
+- [API управления](https://docs.freeunit.org/controlapi/): как изменить конфигурацию работающего сервера
+- [Устранение неполадок](https://docs.freeunit.org/troubleshooting/): журналы и частые ошибки
+
+## Исходный код
+
+- [Сервер](https://github.com/freeunitorg/freeunit): код, задачи, релизы
+- [Спецификация OpenAPI](https://github.com/freeunitorg/freeunit/blob/master/docs/unit-openapi.yaml): API управления

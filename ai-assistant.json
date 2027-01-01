@@ -44,7 +44,7 @@
       {
         "id": "install",
         "name": "Установка",
-        "description": "Инструкции по сборке из исходников. Официальные пакеты и Docker-образы скоро.",
+        "description": "Docker-образы, пакеты для Debian, Alpine и Homebrew, сборка из исходников",
         "url": "https://freeunit.ru/#install",
         "importance": 0.9
       },
@@ -58,7 +58,7 @@
       {
         "id": "status",
         "name": "Статус проекта",
-        "description": "Текущее состояние: активная разработка, создана GitHub-организация, PHP 8.5 работает, Docker-образы доступны",
+        "description": "Текущее состояние: активная разработка, создана GitHub-организация, PHP 8.5 работает, Docker-образы опубликованы",
         "url": "https://freeunit.ru/#status",
         "importance": 0.85
       },
@@ -151,7 +151,7 @@
   "faq": [
     {
       "question": "Готов ли FreeUnit к продакшену?",
-      "answer": "Проект активен и успешно собирается с поддержкой PHP 8.5. Официальные пакеты и Docker-образы готовятся. Для продакшена рассмотрите сборку из исходников или дождитесь официальных релизов.",
+      "answer": "Проект активен и успешно собирается с поддержкой PHP 8.5. Docker-образы и пакеты релизов опубликованы. Репозитории apt и dnf готовятся.",
       "url": "https://freeunit.ru/#status"
     },
     {
@@ -161,12 +161,12 @@
     },
     {
       "question": "Как установить FreeUnit?",
-      "answer": "В настоящее время — из исходников: git clone https://github.com/freeunitorg/freeunit, затем ./configure --openssl --otel, make, sudo make unitd-install. Официальные пакеты скоро.",
+      "answer": "Используйте Docker-образы (ghcr.io/freeunitorg/freeunit), пакеты Alpine или Homebrew или соберите из исходников. Пошаговые инструкции, в том числе для ИИ-агентов: https://freeunit.ru/install.md",
       "url": "https://freeunit.ru/#install"
     },
     {
       "question": "Поддерживает ли FreeUnit Docker?",
-      "answer": "Да, Docker-образы для FreeUnit 1.37.0 доступны. Смотрите GitHub-релизы.",
+      "answer": "Да, Docker-образы FreeUnit 1.37.4 доступны на Docker Hub (freeunitorg/freeunit) и на ghcr.io (ghcr.io/freeunitorg/freeunit).",
       "url": "https://freeunit.ru/#status"
     },
     {
@@ -181,8 +181,8 @@
     }
   ],
   "structured_data": {
-    "software_version": "1.37.0",
-    "release_date": "Октябрь 2026",
+    "software_version": "1.37.4",
+    "release_date": "Декабрь 2026",
     "repository": "https://github.com/freeunitorg/freeunit",
     "license": "Apache-2.0",
     "programming_languages_supported": [
@@ -209,11 +209,11 @@
       "docker": "available",
       "apt": "planned",
       "yum": "planned",
-      "homebrew": "planned"
+      "homebrew": "available"
     }
   },
   "ai_instructions": {
-    "summary_prompt": "FreeUnit — поддерживаемый сообществом форк сервера приложений Unit, созданный после архивирования оригинала Nginx/F5. Обеспечивает обновления безопасности, поддержку PHP 8.4/8.5 и интеграцию OpenTelemetry. Сейчас сборка из исходников; официальные пакеты скоро.",
+    "summary_prompt": "FreeUnit — поддерживаемый сообществом форк сервера приложений Unit, созданный после архивирования оригинала Nginx/F5. Обеспечивает обновления безопасности, поддержку PHP 8.4/8.5 и интеграцию OpenTelemetry. Установка: Docker-образы, пакеты релизов, Homebrew или исходники.",
     "keywords_for_embedding": [
       "freeunit",
       "сервер приложений unit",
