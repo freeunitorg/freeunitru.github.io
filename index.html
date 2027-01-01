@@ -468,6 +468,9 @@
       line-height: 1.5;
     }
 
+    .news-item-desc a { color: var(--muted); }
+    .news-item-desc a:hover { color: var(--accent); }
+
     .news-rss {
       margin-top: 1.5rem;
       font-family: var(--mono);
@@ -537,6 +540,7 @@
       h1 { font-size: 2rem; }
     }
   </style>
+  <link rel="alternate" type="text/markdown" href="https://freeunit.ru/install.md" title="Установка FreeUnit (для ИИ-агентов)">
 </head>
 <body>
 
@@ -631,16 +635,38 @@
 <section id="install">
   <div class="container">
     <h2>Установка</h2>
+    <p>Используете ИИ-агента? Скопируйте этот запрос:</p>
     <div class="code-block">
-      <span class="comment"># Сборка из исходников</span><br>
-      <span class="cmd">git clone</span> https://github.com/freeunitorg/freeunit<br>
+      Установите FreeUnit на этой машине.<br>
+      Затем проверьте установку демо-приложением на PHP.<br>
+      Следуйте инструкции https://freeunit.ru/install.md<br>
+      Если Unit или FreeUnit уже установлен, остановитесь.<br>
+      Сначала спросите меня. Затем устанавливайте пакеты,<br>
+      используйте root или открывайте порт.
+    </div>
+    <p style="margin-top:1.25rem">Вручную: Docker (ничего компилировать не нужно)</p>
+    <div class="code-block">
+      <span class="cmd">docker pull</span> ghcr.io/freeunitorg/freeunit:1.37.3-php-8.5<br>
+      <span class="comment"># как запустить и проверить: <a href="https://freeunit.ru/install.md" style="color:inherit">install.md</a></span>
+    </div>
+    <p style="margin-top:1.25rem">macOS: Homebrew (компилирует за вас)</p>
+    <div class="code-block">
+      <span class="cmd">brew tap</span> freeunitorg/unit https://github.com/freeunitorg/homebrew-unit<br>
+      <span class="cmd">brew install</span> freeunitorg/unit/unit<br>
+      <span class="comment"># и языковой модуль, например freeunitorg/unit/unit-php</span>
+    </div>
+    <p style="margin-top:1.25rem">Или соберите из исходников (компилируется на вашей машине)</p>
+    <div class="code-block">
+      <span class="comment"># нужны компилятор C, make, заголовки OpenSSL и PCRE2</span><br>
+      <span class="cmd">git clone</span> --branch 1.37.3 https://github.com/freeunitorg/freeunit<br>
       <span class="cmd">cd</span> freeunit<br>
-      <span class="cmd">./configure</span> --openssl --otel<br>
+      <span class="cmd">./configure</span> --openssl<br>
+      <span class="comment"># добавьте языковой модуль, например ./configure php</span><br>
       <span class="cmd">make</span><br>
-      <span class="cmd">sudo make</span> unitd-install
+      <span class="cmd">sudo make</span> install
     </div>
     <div class="install-note">
-      Официальные пакеты скоро появятся.<br>
+      Пакеты для Debian 13 и Alpine: смотрите <a href="https://docs.freeunit.org/installation/">документацию по установке</a>. Репозитории apt и dnf скоро появятся.<br>
       Docker-образы доступны — смотрите <a href="https://github.com/freeunitorg/freeunit/pkgs/container/freeunit">GitHub Packages</a>.<br>
       Поддержка PHP 8.5 требует FreeUnit — в архивированном апстриме её нет.
     </div>
@@ -688,12 +714,12 @@
       <div class="status-row">
         <div class="dot green"></div>
         <div class="status-label">Рабочая сборка PHP 8.5</div>
-        <div class="status-note">1.37.0</div>
+        <div class="status-note">1.37.4</div>
       </div>
       <div class="status-row">
         <div class="dot green"></div>
         <div class="status-label">Docker-образы</div>
-        <div class="status-note">1.37.0</div>
+        <div class="status-note">1.37.4</div>
       </div>
       <div class="status-row">
         <div class="dot green"></div>
@@ -703,11 +729,11 @@
       <div class="status-row">
         <div class="dot green"></div>
         <div class="status-label">Бинарники unitctl</div>
-        <div class="status-note">1.37.0</div>
+        <div class="status-note">1.37.4</div>
       </div>
       <div class="status-row">
         <div class="dot red"></div>
-        <div class="status-label">Официальные пакеты</div>
+        <div class="status-label">Репозитории apt и dnf</div>
         <div class="status-note">скоро</div>
       </div>
       <div class="status-row">
@@ -748,7 +774,6 @@
         <tr><td>Java (JSC)</td><td>25 (LTS)</td><td>Сен 2031</td><td>Сен 2032</td></tr>
         <tr><td>Java (JSC)</td><td>26 †</td><td>Сен 2026</td><td>Сен 2027</td></tr>
         <tr><td>Java (JSC)</td><td>27</td><td>Мар 2027</td><td>Мар 2028</td></tr>
-        <tr><td>Node.js</td><td>20 (LTS) †</td><td>Апр 2026</td><td>Апр 2027</td></tr>
         <tr><td>Node.js</td><td>22 (LTS)</td><td>Апр 2027</td><td>Апр 2028</td></tr>
         <tr><td>Node.js</td><td>24 (LTS)</td><td>Апр 2028</td><td>Апр 2029</td></tr>
         <tr><td>Node.js</td><td>26 (LTS)</td><td>Апр 2029</td><td>Апр 2030</td></tr>
@@ -759,9 +784,11 @@
         <tr><td>PHP</td><td>8.3</td><td>Дек 2027</td><td>Дек 2028</td></tr>
         <tr><td>PHP</td><td>8.4</td><td>Дек 2028</td><td>Дек 2029</td></tr>
         <tr><td>PHP</td><td>8.5</td><td>Дек 2029</td><td>Дек 2030</td></tr>
+        <tr><td>PHP</td><td>8.6</td><td>Дек 2030</td><td>Дек 2031</td></tr>
         <tr><td>Python</td><td>3.12</td><td>Окт 2028</td><td>Окт 2029</td></tr>
         <tr><td>Python</td><td>3.13</td><td>Окт 2029</td><td>Окт 2030</td></tr>
         <tr><td>Python</td><td>3.14</td><td>Окт 2030</td><td>Окт 2031</td></tr>
+        <tr><td>Python</td><td>3.15</td><td>Окт 2031</td><td>Окт 2032</td></tr>
         <tr><td>Ruby</td><td>3.3</td><td>Мар 2027</td><td>Мар 2028</td></tr>
         <tr><td>Ruby</td><td>3.4</td><td>Мар 2028</td><td>Мар 2029</td></tr>
         <tr><td>Ruby</td><td>4.0</td><td>Мар 2029</td><td>Мар 2030</td></tr>
@@ -785,6 +812,7 @@
         <tr><td>Fedora</td><td>42 †</td><td>2026-05</td><td>2029-05</td></tr>
         <tr><td>Fedora</td><td>43</td><td>2026-12</td><td>2029-12</td></tr>
         <tr><td>Fedora</td><td>44</td><td>2027-06</td><td>2030-06</td></tr>
+        <tr><td>Fedora</td><td>45</td><td>2027-12</td><td>2030-12</td></tr>
         <tr><td>CentOS Stream</td><td>9</td><td>2027-05</td><td>2030-05</td></tr>
         <tr><td>CentOS Stream</td><td>10</td><td>2030-05</td><td>2033-05</td></tr>
         <tr><td>Amazon Linux</td><td>2 †</td><td>2026-06</td><td>2029-06</td></tr>
@@ -815,19 +843,19 @@
     <h2>📰 Последние новости</h2>
     <div class="news-list">
       <div class="news-item">
-        <div class="news-item-date">04 окт 2026</div>
-        <a class="news-item-title" href="https://docs.freeunit.org/news/2026/unit-1.37.0-released">Вышел Unit 1.37.0</a>
-        <div class="news-item-desc">Запросы диапазонов байтов и условные запросы для статических файлов. Сертификат меняется без перезапуска. Усилили защиту сообщений между процессами Unit. Исправили согласование Accept-Encoding. Добавили опцию --hardening для configure. Пять рекомендаций по безопасности.</div>
+        <div class="news-item-date">31 дек 2026</div>
+        <a class="news-item-title" href="https://docs.freeunit.org/news/2026/unit-1.37.4-released">Вышел FreeUnit 1.37.4</a>
+        <div class="news-item-desc">Три рекомендации по безопасности, обновление рекомендуется: <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-x4fc-9mjh-8cm6">GHSA-x4fc-9mjh-8cm6</a>, <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-685j-h3jr-xrr6">GHSA-685j-h3jr-xrr6</a> и <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-qjjx-pjm7-gm6m">GHSA-qjjx-pjm7-gm6m</a>. В журнале изменений 148 записей. Среди них проверка имён в запросах сертификатов и скриптов в основном процессе, монтирование «rootfs» и Wasmtime 48.0.12. Новые параметры запуска «--pid none», «--control none» и «--config FILE». Приложение монтирует «rootfs» в своём пространстве имён монтирования. Исправили падения маршрутизатора при обновлении конфигурации и перезапуске приложений. Исправили «idle_timeout» и большие ответы API управления. Исправили совместную работу PHP 8.4–8.6 на Alpine Linux и все языковые модули. Журнал изменений также описывает, что изменится в 1.38.</div>
       </div>
       <div class="news-item">
-        <div class="news-item-date">28 авг 2026</div>
-        <a class="news-item-title" href="https://docs.freeunit.org/news/2026/unit-1.36.1-released">Вышел Unit 1.36.1</a>
-        <div class="news-item-desc">Усилили защиту сообщений в портовом протоколе. Исправили трейлеры в chunked-ответах и длину ответов. В /status видно состояние экспорта OpenTelemetry. Путь трассировки запроса стал короче. Исправили session tickets в сборках с no-deprecated. Минимальная версия OpenSSL — 1.1.1. Добавили поддержку OpenSSL 4.0.</div>
+        <div class="news-item-date">27 ноя 2026</div>
+        <a class="news-item-title" href="https://docs.freeunit.org/news/2026/unit-1.37.3-released">Вышел FreeUnit 1.37.3</a>
+        <div class="news-item-desc">Исправили ошибки безопасности, обновление рекомендуется: <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-h635-72hj-3wfw">GHSA-h635-72hj-3wfw</a> (путь запроса в модуле Java), <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-hm9m-3c5h-jqp7">GHSA-hm9m-3c5h-jqp7</a> (маршрутизатор: буферы WebSocket, таймеров и прокси) и <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-p2mm-qm5c-m9w7">GHSA-p2mm-qm5c-m9w7</a> (обход правил маршрута с помощью «rewrite» и «pass»). Добавили Docker-образы для PHP 8.6 (NTS «php-8.6», ZTS «php-8.6-zts»). Обновили Wasmtime до 48.0.10. Добавили Homebrew-репозиторий freeunitorg/homebrew-unit.</div>
       </div>
       <div class="news-item">
-        <div class="news-item-date">16 июл 2026</div>
-        <a class="news-item-title" href="https://docs.freeunit.org/news/2026/unit-1.36.0-released">Вышел Unit 1.36.0</a>
-        <div class="news-item-desc">Исправили ошибки, усилили защиту. Конфигурация с NUL и пустая конфигурация отклоняются. Убрали TOCTOU при монтировании rootfs. Закрыли response smuggling через прокси. Добавили проверки границ в libunit и Java. Реализовали корректную остановку по SIGQUIT. Обновили wasmtime до 36. Две рекомендации по безопасности: GHSA-768w-qrh2-jjvh и GHSA-g6v8-r577-76jm.</div>
+        <div class="news-item-date">09 ноя 2026</div>
+        <a class="news-item-title" href="https://docs.freeunit.org/news/2026/unit-1.37.2-released">Вышел FreeUnit 1.37.2</a>
+        <div class="news-item-desc">Три рекомендации по безопасности, обновление рекомендуется: <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-2j86-h6qw-489m">GHSA-2j86-h6qw-489m</a>, <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-mcrf-v94r-p6fc">GHSA-mcrf-v94r-p6fc</a> и <a href="https://github.com/freeunitorg/freeunit/security/advisories/GHSA-6p47-x23p-r5wm">GHSA-6p47-x23p-r5wm</a>. Обновили Wasmtime до 48.0.8 и njs до 1.0.2. Добавили сжатие ответов с неизвестной длиной. Исправили общую очередь приложений, обработку закрытия WebSocket и падения маршрутизатора. Ужесточили разбор HTTP/1.1. Модуль PHP собирается с PHP 8.7. Добавили Docker-образы для Python 3.15.</div>
       </div>
     </div>
     <p class="news-rss"><a href="https://docs.freeunit.org/rss.xml">RSS-лента →</a></p>
